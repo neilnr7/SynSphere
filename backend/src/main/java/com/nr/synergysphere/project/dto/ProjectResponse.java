@@ -2,6 +2,8 @@ package com.nr.synergysphere.project.dto;
 
 
 import com.nr.synergysphere.common.enums.Priority;
+import com.nr.synergysphere.common.enums.ProjectRole;
+
 
 import lombok.Builder;
 import lombok.Data;
@@ -40,4 +42,6 @@ public class ProjectResponse {
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    private ProjectRole role;
 }

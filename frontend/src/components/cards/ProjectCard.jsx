@@ -42,6 +42,8 @@ const ProjectCard = ({ project, onClick, onEdit }) => {
     onClick?.(project);
   };
 
+  const canEdit = project.role === "OWNER" || project.role === "MANAGER";
+
   const handleEdit = (event) => {
     event.stopPropagation();
 
@@ -85,7 +87,7 @@ const ProjectCard = ({ project, onClick, onEdit }) => {
               ))}
             </div>
 
-            {onEdit && (
+            {onEdit && canEdit && (
               <div
                 ref={menuRef}
                 className="relative shrink-0"
