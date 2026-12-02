@@ -21,6 +21,7 @@ import com.nr.synergysphere.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -51,6 +52,11 @@ public class TaskService {
     }
 
     public TaskResponse createTask(UUID projectId, CreateTaskRequest request, String email) {
+
+        if (request.getDueDate() != null &&
+                request.getDueDate().toLocalDate().isBefore(LocalDate.now())) {
+            throw new RuntimeException("Task due date cannot be in the past.");
+        }
 
         Project project = projectRepository.findById(projectId).orElseThrow();
         User user = userRepository.findByEmail(email).orElseThrow();
@@ -118,6 +124,12 @@ public class TaskService {
     }
 
     public TaskResponse updateTask(UUID projectId, UUID taskId, UpdateTaskRequest request, String email) {
+
+        if (request.getDueDate() != null &&
+                request.getDueDate().toLocalDate().isBefore(LocalDate.now())) {
+            throw new RuntimeException("Task due date cannot be in the past.");
+        }
+
         Project project = projectRepository.findById(projectId)
                 .orElseThrow(()-> new RuntimeException("Project not found"));
 

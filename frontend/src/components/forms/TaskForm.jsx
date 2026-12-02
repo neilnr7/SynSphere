@@ -15,6 +15,15 @@ const TaskForm = ({
   serverError = "",
   submitLabel = "Save Task",
 }) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const todayDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+
   const {
     register,
     handleSubmit,
@@ -115,9 +124,14 @@ const TaskForm = ({
       <Input
         label="Deadline"
         type="datetime-local"
+        min={`${todayDate}T00:00`}
         error={errors.dueDate?.message}
         {...register("dueDate", {
           required: "Deadline is required",
+          validate: (value) =>
+            !value ||
+            value.slice(0, 10) >= todayDate ||
+            "Task due date cannot be in the past.",
         })}
       />
 

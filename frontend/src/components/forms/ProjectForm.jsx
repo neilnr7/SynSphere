@@ -1,3 +1,4 @@
+
 import { useForm } from "react-hook-form";
 import { Save } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -14,6 +15,15 @@ const ProjectForm = ({
   serverError = "",
   submitLabel = "Save Project",
 }) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const todayDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+
   const {
     register,
     handleSubmit,
@@ -92,9 +102,14 @@ const ProjectForm = ({
       <Input
         label="Deadline"
         type="datetime-local"
+        min={`${todayDate}T00:00`}
         error={errors.deadline?.message}
         {...register("deadline", {
           required: "Deadline is required",
+          validate: (value) =>
+            !value ||
+            value.slice(0, 10) >= todayDate ||
+            "Project deadline cannot be in the past.",
         })}
       />
 

@@ -21,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -36,6 +37,13 @@ public class ProjectService {
 
     @Transactional//if first fails second method dosent exec
     public ProjectResponse createProject(CreateProjectRequest request, String userEmail){
+
+        if (request.getDeadline() != null &&
+                request.getDeadline().toLocalDate().isBefore(LocalDate.now())) {
+
+            throw new RuntimeException("Project deadline cannot be in the past.");
+        }
+
         User creator = userRepository.findByEmail(userEmail)
                 .orElseThrow(()-> new RuntimeException("User not found"));
 
@@ -73,7 +81,7 @@ public class ProjectService {
         );
 
 
-        return mapToResponse(project);
+        return mapToResponse(project, ProjectRole.OWNER);
     }
 
     //Checks who is making the request
@@ -86,6 +94,12 @@ public class ProjectService {
             UpdateProjectRequest request,
             String email
     ) {
+
+        if (request.getDeadline() != null &&
+                request.getDeadline().toLocalDate().isBefore(LocalDate.now())) {
+
+            throw new RuntimeException("Project deadline cannot be in the past.");
+        }
 
         Project project = projectRepository.findById(projectId)
                 .orElseThrow(() -> new RuntimeException("Project not found"));
@@ -138,7 +152,7 @@ public class ProjectService {
                 "Project \"" + updatedProject.getName() + "\" was updated"
         );
 
-        return mapToResponse(updatedProject);
+        return mapToResponse(updatedProject, member.getRole());
     }
 
     public void addMember(UUID projectId, AddMemberRequest request, String currentUserEmail){//person who is adding , he's email
@@ -269,10 +283,10 @@ public class ProjectService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        projectMemberRepository.findByProjectAndUser(project, user)
+        ProjectMember member = projectMemberRepository.findByProjectAndUser(project, user)
                 .orElseThrow(() -> new RuntimeException("You are not a member of this project"));
 
-        return mapToResponse(project);
+        return mapToResponse(project,member.getRole());
     }
 
     public List<ProjectResponse> getProjects(String email) {
@@ -283,12 +297,15 @@ public class ProjectService {
         return projectMemberRepository
                 .findByUser(user)
                 .stream()
-                .map(ProjectMember::getProject)
-                .map(this::mapToResponse)
+                //.map(ProjectMember::getProject)
+                .map(member ->  mapToResponse(
+                        member.getProject(),
+                        member.getRole()
+                ))
                 .toList();
     }
 
-    private ProjectResponse mapToResponse(Project project) {
+    private ProjectResponse mapToResponse(Project project, ProjectRole role) {
 
         return ProjectResponse.builder()
                 .id(project.getId())
@@ -311,6 +328,7 @@ public class ProjectService {
 
                 .createdAt(project.getCreatedAt())
                 .updatedAt(project.getUpdatedAt())
+                .role(role)
                 .build();
     }
 
