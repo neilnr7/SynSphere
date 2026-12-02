@@ -1,3 +1,4 @@
+import PublicFooter from "@/components/common/PublicFooter";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -162,48 +163,7 @@ const RegisterPage = () => {
         </div>
       </main>
 
-      <footer className="border-t border-border bg-surface">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-8 md:grid-cols-[1.5fr_2fr] lg:px-8">
-          <div className="rounded-card border border-border bg-surface-secondary p-6">
-            <h2 className="text-lg font-semibold text-text">
-              SynSphere
-            </h2>
-
-            <p className="mt-2 max-w-sm text-sm leading-6 text-text-secondary">
-              Plan projects, manage tasks, and keep your team moving together.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-3 gap-6 text-sm">
-            <div>
-              <p className="font-medium text-text">Quick Links</p>
-              <div className="mt-3 space-y-2 text-text-muted">
-                <p>Projects</p>
-                <p>Tasks</p>
-                <p>Analytics</p>
-              </div>
-            </div>
-
-            <div>
-              <p className="font-medium text-text">Company</p>
-              <div className="mt-3 space-y-2 text-text-muted">
-                <p>About</p>
-                <p>Privacy</p>
-                <p>Terms</p>
-              </div>
-            </div>
-
-            <div>
-              <p className="font-medium text-text">Connect</p>
-              <div className="mt-3 space-y-2 text-text-muted">
-                <p>GitHub</p>
-                <p>LinkedIn</p>
-                <p>Contact</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter />
     </div>
   );
 };

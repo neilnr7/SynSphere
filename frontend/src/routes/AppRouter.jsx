@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "@/routes/ProtectedRoute";
 import PublicRoute from "@/routes/PublicRoute";
 import AppLayout from "@/layouts/AppLayout";
+import LandingPage from "@/pages/landing/LandingPage";
 import LoginPage from "@/pages/auth/LoginPage";
 import RegisterPage from "@/pages/auth/RegisterPage";
 import ProjectsPage from "@/pages/projects/ProjectsPage";
@@ -82,7 +83,7 @@ const AppRouter = () => {
 
         <Route
           path="/"
-          element={<Navigate to="/projects" replace />}
+          element={<LandingPage />}
         />
 
         <Route
